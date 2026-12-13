@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonpool — a dusk fishing day</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="lake" width="1280" height="720" aria-label="Moonpool fishing game"></canvas>
+
+  <header id="hud">
+    <div class="brand">MOONPOOL</div>
+    <div class="pill" id="clockPill">🌅 Dawn · Day 1</div>
+    <div class="pill" id="catchPill">🐟 Caught 0</div>
+    <div class="pill" id="valuePill">🧺 Basket 0c</div>
+    <div class="pill gold" id="coinPill">● 40 coins</div>
+    <button class="pill btn" id="logBtn" type="button">📖 Log &amp; Shop (L)</button>
+    <button class="pill btn" id="helpBtn" type="button">? Help (H)</button>
+    <button class="pill btn" id="soundBtn" type="button">🔊</button>
+  </header>
+
+  <nav id="spots" aria-label="Fishing spots">
+    <button type="button" data-spot="0" class="spot active"><b>1</b> Reed Shallows<small>calm · small fish</small></button>
+    <button type="button" data-spot="1" class="spot"><b>2</b> Stone Drop<small>deep edge · fighters</small></button>
+    <button type="button" data-spot="2" class="spot"><b>3</b> Lantern Deep<small>dark · rare &amp; rich</small></button>
+  </nav>
+
+  <div id="hint">Hold <b>SPACE</b> to charge your cast — release to throw</div>
+  <div id="toast" role="status"></div>
+
+  <section id="catchCard" class="card hidden" aria-live="polite">
+    <div class="cardTag" id="catchTag">NEW CATCH</div>
+    <canvas id="catchArt" width="360" height="150"></canvas>
+    <h2 id="catchName">Silver Dace</h2>
+    <div class="stars" id="catchStars">★★☆</div>
+    <p id="catchStats">24 cm · 0.4 kg · worth 9 coins</p>
+    <p class="flavour" id="catchFlavour"></p>
+    <div class="row">
+      <button id="keepBtn" class="primary" type="button">Keep in basket</button>
+      <button id="releaseBtn" type="button">Release (+luck)</button>
+    </div>
+  </section>
+
+  <section id="panel" class="card wide hidden">
+    <div class="panelHead">
+      <h2>📖 Catch log &amp; tackle shop</h2>
+      <button id="closePanel" type="button">Close (L)</button>
+    </div>
+    <div class="panelCols">
+      <div>
+        <h3>Today's basket <span id="basketTotal"></span></h3>
+        <ul id="logList"></ul>
+        <button id="sellBtn" class="primary" type="button">Sell whole basket</button>
+        <p class="note" id="dayWorth"></p>
+      </div>
+      <div>
+        <h3>Tackle shop</h3>
+        <div id="shopList"></div>
+        <p class="note">Gear is yours for good. A stronger line forgives a hard reel; a brighter lure calls rarer fish after dark.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="help" class="card wide hidden">
+    <h2>How to fish Moonpool</h2>
+    <ol>
+      <li><b>Choose a spot</b> with 1 / 2 / 3. Shallows are gentle, the Drop fights, the Deep pays — especially after dark.</li>
+      <li><b>Cast:</b> move the mouse to aim, hold SPACE (or mouse) to charge, release to throw. Landing near a fish shadow helps.</li>
+      <li><b>Read the bobber:</b> little nibbles are lies. When it plunges and a gold ring bursts — press SPACE to hook.</li>
+      <li><b>Play the tension:</b> hold to reel while the fish rests. When it surges, let go or the line snaps. Too slack for too long and it shakes free.</li>
+      <li><b>Sell &amp; upgrade</b> in the Log &amp; Shop (L). The day runs dawn → night; at nightfall the ledger closes and a new day begins.</li>
+    </ol>
+    <p class="note">Keys: SPACE cast / hook / reel · 1-3 spots · L log &amp; shop · H help · M mute · P pause</p>
+    <button id="closeHelp" class="primary" type="button">Back to the water</button>
+  </section>
+
+  <section id="dayEnd" class="card hidden">
+    <div class="cardTag">NIGHTFALL LEDGER</div>
+    <h2 id="dayEndTitle">Day 1 is done</h2>
+    <p id="dayEndStats"></p>
+    <button id="nextDayBtn" class="primary" type="button">Start the next dawn</button>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
